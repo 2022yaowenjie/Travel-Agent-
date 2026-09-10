@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.travelagent.mapper.TravelPlanMapper">
+    <insert id="insert" parameterType="com.example.travelagent.domain.entity.TravelPlanEntity"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO travel_plan
+            (session_id, status, version_no, constraints_json, summary, total_estimated_cost,
+             validation_message, transport_details_json)
+        VALUES
+            (#{sessionId}, #{status}, #{versionNo}, CAST(#{constraintsJson} AS JSON), #{summary},
+             #{totalEstimatedCost}, #{validationMessage}, CAST(#{transportDetailsJson} AS JSON))
+    </insert>
+
+    <update id="update" parameterType="com.example.travelagent.domain.entity.TravelPlanEntity">
+        UPDATE travel_plan
+        SET status = #{status},
+            version_no = #{versionNo},
+            constraints_json = CAST(#{constraintsJson} AS JSON),
+            summary = #{summary},
+            total_estimated_cost = #{totalEstimatedCost},
+            validation_message = #{validationMessage},
+            transport_details_json = CAST(#{transportDetailsJson} AS JSON)
+        WHERE id = #{id}
+    </update>
+
+    <select id="findById" resultType="com.example.travelagent.domain.entity.TravelPlanEntity">
+        SELECT id, session_id, status, version_no, constraints_json, summary,
+               total_estimated_cost, validation_message, transport_details_json, created_at, updated_at
+        FROM travel_plan
+        WHERE id = #{id}
+    </select>
+</mapper>

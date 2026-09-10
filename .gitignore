@@ -1,0 +1,15 @@
+target/
+.idea/
+*.iml
+.vscode/
+.env
+logs/
+*.log
+# Local credentials and API keys
+src/main/resources/application-local.yml
+
+# Vue / Vite frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.travelagent.mapper.TravelPlanItemMapper">
+    <insert id="insert" parameterType="com.example.travelagent.domain.entity.TravelPlanItemEntity"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO travel_plan_item
+            (plan_id, day_number, start_time, end_time, title, location, description,
+             estimated_cost, cost_category, sort_order)
+        VALUES
+            (#{planId}, #{dayNumber}, #{startTime}, #{endTime}, #{title}, #{location}, #{description},
+             #{estimatedCost}, #{costCategory}, #{sortOrder})
+    </insert>
+
+    <select id="findByPlanId" resultType="com.example.travelagent.domain.entity.TravelPlanItemEntity">
+        SELECT id, plan_id, day_number, start_time, end_time, title, location, description,
+               estimated_cost, cost_category, sort_order
+        FROM travel_plan_item
+        WHERE plan_id = #{planId}
+        ORDER BY day_number, sort_order, start_time
+    </select>
+
+    <delete id="deleteByPlanId">
+        DELETE FROM travel_plan_item WHERE plan_id = #{planId}
+    </delete>
+
+    <delete id="deleteByPlanIdAndDay">
+        DELETE FROM travel_plan_item WHERE plan_id = #{planId} AND day_number = #{dayNumber}
+    </delete>
+</mapper>

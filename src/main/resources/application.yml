@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: travel-agent
+  profiles:
+    default: local
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/travel_agent?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:travel_agent}
+    password: ${DB_PASSWORD:travel_agent}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  ai:
+    model:
+      chat: ${SPRING_AI_MODEL_CHAT:none}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        transcription: none
+        speech: none
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4.1-mini}
+
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+amap:
+  base-url: ${AMAP_BASE_URL:https://restapi.amap.com}
+  key: ${AMAP_API_KEY:}
+
+travel:
+  ai:
+    enabled: ${TRAVEL_AI_ENABLED:false}
+    max-refinement-rounds: 2
+  weather:
+    # placeholder: 不调用外部服务；amap: 使用高德短期天气预报
+    mode: ${TRAVEL_WEATHER_MODE:placeholder}
+  route:
+    # placeholder: 不调用外部服务；amap: 使用高德POI搜索和路径规划2.0
+    mode: ${TRAVEL_ROUTE_MODE:placeholder}
+  meituan:
+    enabled: ${TRAVEL_MEITUAN_ENABLED:false}
+    token: ${MEITUAN_HT_TOKEN:}
+    cli-package: ${MEITUAN_CLI_PACKAGE:@meituan-travel/ht-ai@latest}
+    channel: ${MEITUAN_CHANNEL:meituan-developer}
+    timeout: ${MEITUAN_TIMEOUT:150s}
+    max-output-characters: ${MEITUAN_MAX_OUTPUT_CHARACTERS:60000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: ${SERVER_PORT:8080}
